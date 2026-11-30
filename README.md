@@ -17,7 +17,7 @@ The current prototype includes:
 
   The system operates as a standalone or works with a laptop to detect cameras
   
-# Features
+# Features TBD -- JUST PASTED IMAGES OFF THE STATES FOR NOW -- WILL HAPPEN SOONTM
 
 ##Operation Cases
 <img width="2160" height="2880" alt="image" src="https://github.com/user-attachments/assets/d26e9a01-51cf-4dfc-a3fb-acd5e7fc6a40" />
