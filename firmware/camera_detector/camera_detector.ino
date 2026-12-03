@@ -1,179 +1,184 @@
-#include <SD.h>
-#include <SPI.h>
 #include <Arduino.h>
-#include <WiFi.h>
-#include <esp_wifi.h>
+#include <SPI.h>
+#include <SD.h>
+#include <FS.h>
 #include <Wire.h>
 #include <LiquidCrystal_I2C.h>
 
 // ============================================================
-// CONFIGURATION: WIFI & PINS
+// PIN SETTINGS
 // ============================================================
 
-const char* ssid = "MilfHouse";         // Your WiFi SSID
-const char* password = "shortpant372";  // Your WiFi Password
+// Sensors and peripherals
+const int IRAnalogPin = 2;
+const int RFAnalogPin = 6;  // 6 not 9
+const int buzz_pin = 0;
+const int buttonPin = 10;
 
-// GPIO Mapping
-const int IRAnalogPin = -1;  // IR Sensor Pin (-1 to disable)
-const int RFAnalogPin = -1;  // RF Sensor Pin (-1 to disable)
-const int buzz_pin = -1;     // Buzzer Pin (-1 to disable)
-const int buttonPin = 28;    // ESP32-C5 BOOT Button Pin
+// SD card SPI pins
+const int SD_SCK = 27;
+const int SD_MISO = 3;
+const int SD_MOSI = 4;
+const int SD_CS = 5;
 
-// SD Card SPI Pins (-1 to disable)
-const int sck = -1;
-const int miso = -1;
-const int mosi = -1;
-const int cs = -1;
-
-// I2C LCD Configuration (PCF8574T)
+// LCD VARIABLES
 #define LCD_SDA 23
 #define LCD_SCL 24
-#define LCD_ADDRESS 0x27
+
 #define LCD_COLUMNS 16
 #define LCD_ROWS 2
 
-LiquidCrystal_I2C lcd(LCD_ADDRESS, LCD_COLUMNS, LCD_ROWS);
+LiquidCrystal_I2C lcd(0x27, LCD_COLUMNS, LCD_ROWS);
 
 // ============================================================
-// SYSTEM GLOBALS & STATE VARIABLES
+// SD CARD VARIABLES
 // ============================================================
 
-// Mode Selection (1 = IR, 2 = RF, 3 = WiFi)
-int button = 1;
-const unsigned long buttonDebounce = 250;
-bool lastButtonState = HIGH;
-unsigned long lastButtonPress = 0;
+char filename[40];
+File dataFile;
+bool SDconn = false;
 
-// System Flags
-bool sdReady = false;
-bool wifiConnected = false;
-bool wifiMonitoring = false;
+// ============================================================
+// IR SENSOR STATE VARIABLES
+// ============================================================
 
-// IR Sensor States
 int baseline = 0;
 int noise = 0;
 bool calibrated = false;
 unsigned long lastIRcall = 0;
 unsigned long lastTrigger = 0;
-const int triggerCooldown = 500;
+const unsigned long triggerCooldown = 500;
 const int readEntries = 100;
 const int sampleDelayUS = 50;
 
-// Log File Names
-char logFile[32];
-char packetLog[32];
+// Hardcoded 1,200+ ADC count floor combined with calibrated noise
+const int irMinDelta = 1200;
+const int minCalibratedNoise = 10;
 
-// WiFi & Traffic Statistics
-uint8_t apMac[6] = { 0 };
-uint8_t monitorChannel = 0;
+// ============================================================
+// SYSTEM GLOBALS
+// ============================================================
 
-volatile uint64_t downloadBytes = 0;
-volatile uint64_t uploadBytes = 0;
-volatile uint32_t downloadPackets = 0;
-volatile uint32_t uploadPackets = 0;
+// Mode selection: 1 = IR, 2 = RF, 3 = WiFi
+int button = 0;
 
-portMUX_TYPE trafficMux = portMUX_INITIALIZER_UNLOCKED;
+const unsigned long buttonDebounce = 250;
+bool lastButtonState = HIGH;
+unsigned long lastButtonPress = 0;
 
-uint64_t lastDownloadBytes = 0;
-uint64_t lastUploadBytes = 0;
-unsigned long lastWifiUpdate = 0;
-
-float downloadMbps = 0;
-float uploadMbps = 0;
-float totalMbps = 0;
+const int maxVolume = 100;
 
 // ============================================================
 // FUNCTION DECLARATIONS
 // ============================================================
 
-// Display & Interface
-void LCD_setup();
-void writeToScreen(const char* line1, const char* line2);
-void WiFi_display();
+void SDsetup();
+void SDwrite(float Baseline, float Error_Value, unsigned long time, String module);
 void checkModeButton();
-
-// Sensors & Audio
+void writeToScreen(const char* line1, const char* line2);
 void calibrateIR();
 bool IR();
+void displayIRDetected(int baselineVal, int deltaVal);
 void RF();
-void powerOn();
-void postCalibrate();
-
-// Storage (SD Card)
-void createLogFiles();
-void logData(unsigned long time, int value);
-void logEvent(const char* event);
-
-// Network & Monitoring
-void connectWiFi();
-void startWifiMonitor();
-void stopWifiMonitor();
-void updateWifiTraffic();
-void wifiSnifferCallback(void* buf, wifi_promiscuous_pkt_type_t type);
-bool macEquals(const uint8_t* a, const uint8_t* b);
-void printMac(const uint8_t* mac);
 
 // ============================================================
 // SETUP
 // ============================================================
 
 void setup() {
+
   Serial.begin(115200);
   delay(500);
 
-  Serial.println();
-  Serial.println("================================");
-  Serial.println("       PRIVASEE STARTING");
-  Serial.println("================================");
+  Wifi.begin
 
-  // Initialize Subsystems
-  LCD_setup();
+  pinMode(RFAnalogPin, INPUT);
+
+  Serial.println();
+  Serial.println("==============================");
+  Serial.println("       PRIVASEE STARTUP       ");
+  Serial.println("==============================");
+
+  // ==========================================================
+  // LCD SETUP
+  // ==========================================================
+
+  Wire.begin(LCD_SDA, LCD_SCL);
+
+  lcd.init();
+  lcd.backlight();
+
+  writeToScreen("PRIVASEE", "System Starting");
   delay(1000);
 
+  // ==========================================================
+  // BUTTON SETUP
+  // ==========================================================
+
   pinMode(buttonPin, INPUT_PULLUP);
-  Serial.println("Onboard BOOT button initialized.");
+  lastButtonState = digitalRead(buttonPin);
 
-  if (buzz_pin >= 0) {
-    pinMode(buzz_pin, OUTPUT);
+  Serial.println("Button initialized.");
+
+  writeToScreen("BUTTON READY", "Initializing...");
+  delay(500);
+
+  // ==========================================================
+  // BUZZER SETUP
+  // ==========================================================
+
+  pinMode(buzz_pin, OUTPUT);
+
+  analogWrite(buzz_pin, maxVolume);
+  delay(100);
+  analogWrite(buzz_pin, 0);
+
+  writeToScreen("BUZZER READY", "Initializing SD");
+  delay(500);
+
+  button = 0;
+
+  Serial.println("Ready. Press button to change modes.");
+
+  // ==========================================================
+  // SD CARD INITIALIZATION
+  // ==========================================================
+
+  SDsetup();
+
+  // Startup buzzer confirmation
+  if (SDconn) {
+
+    analogWrite(buzz_pin, maxVolume);
+    delay(100);
     analogWrite(buzz_pin, 0);
-    powerOn();
+
+    writeToScreen("SYSTEM READY", "SD CARD READY");
+
+  } else {
+
+    writeToScreen("SYSTEM READY", "SD CARD ERROR");
   }
 
-  // Initialize SD Card if pins configured
-  if (sck >= 0 && miso >= 0 && mosi >= 0 && cs >= 0) {
-    SPI.begin(sck, miso, mosi, cs);
-    if (!SD.begin(cs, SPI)) {
-      writeToScreen("SD Card Error", "Check Wiring");
-      delay(1500);
-    } else {
-      if (SD.cardType() == CARD_NONE) {
-        writeToScreen("No SD Card", "Check Card");
-      } else {
-        sdReady = true;
-        createLogFiles();
-      }
-    }
-  }
+  delay(1500);
 
-  // Connect to Wi-Fi with timeout
-  connectWiFi();
+  // ==========================================================
+  // IR CALIBRATION
+  // ==========================================================
 
-  // Calibrate IR Sensor if configured
-  //if (IRAnalogPin >= 0) {
+  if (IRAnalogPin >= 0) {
     writeToScreen("IR Calibration", "Keep Area Clear");
     delay(2000);
     calibrateIR();
     writeToScreen("IR DONE", "");
-    delay(2000);
-    if (buzz_pin >= 0) {
-      postCalibrate();
-    }
-  //}
+    delay(1500);
 
-  // Ready State
-  button = 0;
-  writeToScreen("PRIVASEE READY", "PRESS BUTTON");
-  Serial.println("Ready. Press BOOT to change modes.");
+    analogWrite(buzz_pin, maxVolume);
+    delay(150);
+    analogWrite(buzz_pin, 0);
+  }
+
+  writeToScreen("PRIVASEE READY", "Select Mode");
 }
 
 // ============================================================
@@ -181,228 +186,324 @@ void setup() {
 // ============================================================
 
 void loop() {
+
   checkModeButton();
 
-  // Mode 1: IR Motion Detection
+  // Mode 1: IR Detection
   if (button == 1) {
+
     if (millis() - lastIRcall >= 50) {
       IR();
       lastIRcall = millis();
     }
+
   }
-  // Mode 2: RF Signal Detection
+
+  // Mode 2: RF Detection
   else if (button == 2) {
     RF();
   }
-  // Mode 3: WiFi Traffic Monitor
+
+  // Mode 3: WiFi Monitoring
   else if (button == 3) {
-    if (wifiConnected) {
-      updateWifiTraffic();
-    }
+
+    IR();
+  //    delay(100);
+    RF();
+//    delay(100);
   }
 }
 
 // ============================================================
-// LCD & DISPLAY FUNCTIONS
+// LCD DISPLAY FUNCTION
 // ============================================================
 
-void LCD_setup() {
-  Wire.begin(LCD_SDA, LCD_SCL);
-  Wire.setClock(100000);
-
-  lcd.init();
-  lcd.backlight();
-  lcd.clear();
-
-  lcd.setCursor(0, 0);
-  lcd.print("PRIVASEE");
-  lcd.setCursor(0, 1);
-  lcd.print("Initializing...");
-}
-
 void writeToScreen(const char* line1, const char* line2) {
+
   lcd.setCursor(0, 0);
   lcd.print("                ");
+
   lcd.setCursor(0, 0);
   lcd.print(line1);
 
   lcd.setCursor(0, 1);
   lcd.print("                ");
+
   lcd.setCursor(0, 1);
   lcd.print(line2);
 }
 
-void WiFi_display() {
-  if (!wifiConnected) {
-    writeToScreen("WiFi Offline", "No Connection");
-    return;
-  }
-
-  char line1[17];
-  char line2[17];
-
-  snprintf(line1, sizeof(line1), "DOWN:%5.2f Mbps", downloadMbps);
-  snprintf(line2, sizeof(line2), "UP:  %5.2f Mbps", uploadMbps);
-
-  writeToScreen(line1, line2);
-}
-
 // ============================================================
-// USER INTERFACE & BUTTON CONTROL
+// BUTTON MODE SELECTION
 // ============================================================
 
 void checkModeButton() {
+
   bool currentButtonState = digitalRead(buttonPin);
 
+  // INPUT_PULLUP means a pressed button reads LOW.
   if (currentButtonState == LOW && lastButtonState == HIGH) {
+
     if (millis() - lastButtonPress > buttonDebounce) {
+
       lastButtonPress = millis();
+
       button++;
 
       if (button > 3) {
         button = 1;
       }
 
-      Serial.println("\n==============================");
+      Serial.println();
+      Serial.println("==============================");
 
       switch (button) {
+
         case 1:
-          stopWifiMonitor();
-          writeToScreen("PRIVASEE", "Mode: IR");
+
           Serial.println("MODE 1: IR");
+
+          writeToScreen("IR MODE ACTIVE", "Scanning...");
+
           break;
+
         case 2:
-          stopWifiMonitor();
-          writeToScreen("PRIVASEE", "Mode: RF");
+
           Serial.println("MODE 2: RF");
+
+          writeToScreen("RF MODE ACTIVE", "Scanning...");
+
           break;
+
         case 3:
-          if (wifiConnected) {
-            startWifiMonitor();
-            writeToScreen("WiFi Monitor", "Traffic Active");
-            Serial.println("MODE 3: WIFI");
-          } else {
-            writeToScreen("WiFi Offline", "Check Network");
-            Serial.println("WiFi unavailable.");
-          }
+
+          Serial.println("Both.");
+
+          writeToScreen("RF/IR", "ONLINE");
+
           break;
       }
+
       Serial.println("==============================");
     }
   }
+
   lastButtonState = currentButtonState;
 }
 
 // ============================================================
-// WIFI CONNECTION & MONITORING
+// SD CARD INITIALIZATION
 // ============================================================
 
-void connectWiFi() {
-  Serial.println("Connecting to WiFi...");
+void SDsetup() {
 
-  if (strlen(ssid) == 0) {
-    wifiConnected = false;
-    writeToScreen("WiFi Not Set", "Enter Credentials");
+  Serial.println();
+  Serial.println("--- SD CARD INITIALIZATION ---");
+
+  SDconn = false;
+
+  writeToScreen("SD INITIALIZING", "Please Wait...");
+
+  // Initialize SPI using your PCB pin assignments.
+  Serial.println("Initializing SPI...");
+
+  SPI.begin(SD_SCK, SD_MISO, SD_MOSI, SD_CS);
+
+  Serial.println("SPI initialized.");
+
+  // Initialize SD card at a slower clock for troubleshooting.
+  Serial.println("Attempting SD.begin() at 400 kHz...");
+
+  if (!SD.begin(SD_CS, SPI, 400000)) {
+
+    Serial.println("ERROR: SD card failed to connect.");
+    Serial.println("Check card, wiring, power, and SPI pins.");
+
+    writeToScreen("SD CARD ERROR", "Check Connection");
+
+    SDconn = false;
     return;
   }
 
-  WiFi.mode(WIFI_STA);
-  writeToScreen("Connecting WiFi", "Please Wait");
-  WiFi.begin(ssid, password);
+  Serial.println("SD card connected!");
 
-  unsigned long startTime = millis();
-  unsigned long timeoutMillis = 10000;  // 10-second timeout
+  writeToScreen("SD CARD FOUND", "Checking Card...");
 
-  while (WiFi.status() != WL_CONNECTED) {
-    delay(250);
-    Serial.print(".");
+  // Display card type.
+  uint8_t cardType = SD.cardType();
 
-    if (millis() - startTime >= timeoutMillis) {
-      Serial.println("\nWiFi connection timed out!");
-      wifiConnected = false;
-      WiFi.disconnect(true);
-      writeToScreen("WiFi Failed", "Timeout / Offline");
-      delay(2000);
+  if (cardType == CARD_NONE) {
+
+    Serial.println("ERROR: No SD card detected.");
+
+    writeToScreen("NO SD CARD", "Check Card");
+
+    SDconn = false;
+    return;
+
+  } else if (cardType == CARD_MMC) {
+
+    Serial.println("Card type: MMC");
+
+  } else if (cardType == CARD_SD) {
+
+    Serial.println("Card type: SDSC");
+
+  } else if (cardType == CARD_SDHC) {
+
+    Serial.println("Card type: SDHC/SDXC");
+  }
+
+  // Display card capacity.
+  uint64_t cardSize = SD.cardSize() / (1024 * 1024);
+
+  Serial.print("Card size: ");
+  Serial.print(cardSize);
+  Serial.println(" MB");
+
+  // ==========================================================
+  // CREATE PRIVASEE DIRECTORY
+  // ==========================================================
+
+  writeToScreen("SD DIRECTORY", "Checking Files...");
+
+  Serial.println("Checking Privasee directory...");
+
+  if (!SD.exists("/Privasee")) {
+
+    if (SD.mkdir("/Privasee")) {
+
+      Serial.println("Created /Privasee directory.");
+
+    } else {
+
+      Serial.println("ERROR: Could not create directory.");
+
+      writeToScreen("DIRECTORY ERROR", "Cannot Create");
+
+      SDconn = false;
       return;
     }
+
+  } else {
+
+    Serial.println("Privasee directory already exists.");
   }
 
-  wifiConnected = true;
-  Serial.println("\nWiFi connected.");
-  Serial.print("IP: ");
-  Serial.println(WiFi.localIP());
+  // ==========================================================
+  // GENERATE A UNIQUE LOG FILE NAME
+  // ==========================================================
 
-  uint8_t* bssid = WiFi.BSSID();
-  if (bssid != nullptr) {
-    memcpy(apMac, bssid, 6);
+  int i = 1;
+
+  while (i < 1000) {
+
+    snprintf(filename, sizeof(filename),
+             "/Privasee/log_%02d.txt", i);
+
+    if (!SD.exists(filename)) {
+      break;
+    }
+
+    i++;
   }
 
-  monitorChannel = WiFi.channel();
-  esp_wifi_set_promiscuous(false);
-  esp_wifi_set_promiscuous_rx_cb(&wifiSnifferCallback);
+  if (i >= 1000) {
 
-  writeToScreen("WiFi Connected", "Ready");
+    Serial.println("ERROR: No available log filenames.");
+
+    writeToScreen("LOG FILE ERROR", "No Names Left");
+
+    SDconn = false;
+    return;
+  }
+
+  Serial.print("Creating log file: ");
+  Serial.println(filename);
+
+  writeToScreen("CREATING LOG", "Please Wait...");
+
+  // ==========================================================
+  // OPEN LOG FILE
+  // ==========================================================
+
+  dataFile = SD.open(filename, FILE_WRITE);
+
+  if (!dataFile) {
+
+    Serial.println("ERROR: Could not open log file.");
+
+    writeToScreen("LOG FILE ERROR", "Cannot Open File");
+
+    SDconn = false;
+    return;
+  }
+
+  dataFile.println("Timestamp, Baseline, Error_Value, Module");
+  dataFile.flush();
+
+  Serial.println("Log file created successfully.");
+
+  writeToScreen("SD CARD READY", "Logging Enabled");
   delay(1000);
+
+  SDconn = true;
+
+  Serial.println("SD CARD READY.");
+  Serial.println("------------------------------");
 }
 
-void startWifiMonitor() {
-  if (!wifiConnected) return;
-  wifiMonitoring = true;
-  esp_wifi_set_promiscuous(true);
-  Serial.println("Wi-Fi promiscuous monitor started.");
-}
+// ============================================================
+// WRITE DATA TO SD CARD
+// ============================================================
 
-void stopWifiMonitor() {
-  if (!wifiMonitoring) return;
-  wifiMonitoring = false;
-  esp_wifi_set_promiscuous(false);
-  Serial.println("Wi-Fi promiscuous monitor stopped.");
-}
+void SDwrite(float Baseline, float Error_Value, unsigned long time, String module) {
 
-void updateWifiTraffic() {
-  if (!wifiMonitoring) return;
+  if (!SDconn) {
 
-  portENTER_CRITICAL(&trafficMux);
-  uint64_t curDownBytes = downloadBytes;
-  uint64_t curUpBytes = uploadBytes;
-  portEXIT_CRITICAL(&trafficMux);
+    Serial.println("ERROR: SD card is not connected.");
 
-  unsigned long currentMillis = millis();
-  if (currentMillis - lastWifiUpdate >= 1000) {
-    unsigned long elapsed = currentMillis - lastWifiUpdate;
-    lastWifiUpdate = currentMillis;
+    writeToScreen("SD CARD ERROR", "Logging Failed");
 
-    uint64_t diffDown = curDownBytes - lastDownloadBytes;
-    uint64_t diffUp = curUpBytes - lastUploadBytes;
-
-    lastDownloadBytes = curDownBytes;
-    lastUploadBytes = curUpBytes;
-
-    downloadMbps = (diffDown * 8.0) / (elapsed / 1000.0) / 1000000.0;
-    uploadMbps = (diffUp * 8.0) / (elapsed / 1000.0) / 1000000.0;
-    totalMbps = downloadMbps + uploadMbps;
-
-    WiFi_display();
+    return;
   }
+
+  if (!dataFile) {
+
+    Serial.println("ERROR: Log file is not open.");
+
+    writeToScreen("LOG FILE ERROR", "Logging Failed");
+
+    return;
+  }
+
+  Serial.println("SDwrite");
+
+  // Timestamp
+  dataFile.print(time);
+  dataFile.print(", ");
+
+  // Baseline
+  dataFile.print(Baseline);
+  dataFile.print(", ");
+
+  // Error value
+  dataFile.print(Error_Value);
+  dataFile.print(", ");
+
+  // Module
+  dataFile.println(module);
+
+  // Ensure data is written to the card.
+  dataFile.flush();
+
+  Serial.println("Data written to SD card.");
+
+  writeToScreen("DATA LOGGED", module.c_str());
 }
 
-void wifiSnifferCallback(void* buf, wifi_promiscuous_pkt_type_t type) {
-  if (!wifiMonitoring) return;
-  wifi_promiscuous_pkt_t* pkt = (wifi_promiscuous_pkt_t*)buf;
-  uint32_t pktLen = pkt->rx_ctrl.sig_len;
-
-  portENTER_CRITICAL(&trafficMux);
-  downloadBytes += pktLen;
-  downloadPackets++;
-  portEXIT_CRITICAL(&trafficMux);
-}
-
 // ============================================================
-// SENSORS & PERIPHERALS (IR, RF, AUDIO, SD)
-// ============================================================
-
-// ============================================================
-// UPGRADED IR CALIBRATION
+// IR CALIBRATION & DETECTION
 // ============================================================
 
 void calibrateIR() {
@@ -435,12 +536,10 @@ void calibrateIR() {
 
   baseline = sum / 500;
 
-  // Calculate raw environmental noise spread
+  // Measure environmental spread during calibration
   noise = maxVal - minVal;
-
-  // SAFETY FLOOR: Ensure noise is never too low (prevents hyper-sensitivity in dead-quiet rooms)
-  if (noise < 10) {
-    noise = 10;
+  if (noise < minCalibratedNoise) {
+    noise = minCalibratedNoise;
   }
 
   calibrated = true;
@@ -452,14 +551,9 @@ void calibrateIR() {
   Serial.println(noise);
 }
 
-
-// ============================================================
-// UPGRADED IR DETECTION
-// ============================================================
-
 bool IR() {
   if (!calibrated || IRAnalogPin < 0) {
-    if (buzz_pin >= 0) analogWrite(buzz_pin, 0);
+    if (buzz_pin >= 0) analogWrite(buzz_pin, maxVolume);
     return false;
   }
 
@@ -485,10 +579,12 @@ bool IR() {
   int peak = maxVal - baseline;
   int dip = baseline - minVal;
 
-  // Optimized adaptive threshold formula
-  int threshold = (noise * 4) + 50;
+  // Combine calibrated environmental noise with hardcoded 1,200+ threshold
+  int calibratedThresh = (noise * 4) + 50;
+  int threshold = max(irMinDelta, calibratedThresh);
+  int deltaMag = (peak >= dip) ? peak : dip;
 
-  if (peak > threshold || dip > threshold) {
+  if (peak >= threshold || dip >= threshold) {
     Serial.println("DETECTED IR");
     Serial.print("Base: ");
     Serial.print(baseline);
@@ -498,18 +594,16 @@ bool IR() {
     Serial.print(peak);
     Serial.print(" | Dip: ");
     Serial.print(dip);
+    Serial.print(" | Delta: ");
+    Serial.print(deltaMag);
     Serial.print(" | Thresh: ");
     Serial.println(threshold);
 
-    // Calculate dynamic buzzer intensity
-    int buzzVal = 0;
-    if (maxVal > 0) {
-      buzzVal = (int)(((double)baseline / maxVal) * 256 + 10);
-    }
-    if (dip > peak && baseline > 0) {
-      buzzVal = (int)(((double)minVal / baseline) * 256 + 10);
-    }
-    buzzVal = constrain(buzzVal, 0, 255);
+    // Scale buzzer intensity from threshold up to maxVolume
+    int extra = deltaMag - threshold;
+    int span = max(1, 4095 - threshold);
+    int buzzVal = map(constrain(extra, 0, span), 0, span, 30, maxVolume);
+    buzzVal = constrain(buzzVal, 0, maxVolume);
 
     if (buzz_pin >= 0) {
       analogWrite(buzz_pin, buzzVal);
@@ -517,21 +611,8 @@ bool IR() {
 
     lastTrigger = millis();
 
-    // Log event to SD card if ready
-    char eventText[128];
-    snprintf(
-      eventText,
-      sizeof(eventText),
-      "DETECTED IR max:%d min:%d base:%d peak:%d dip:%d",
-      maxVal,
-      minVal,
-      baseline,
-      peak,
-      dip);
-
-    logEvent(eventText);
-    writeToScreen("IR DETECTED!", "Check Area");
-
+    SDwrite(baseline, deltaMag, lastTrigger, "IR");
+    displayIRDetected(baseline, deltaMag);
     delay(25);
 
     if (buzz_pin >= 0) {
@@ -549,81 +630,48 @@ bool IR() {
   return false;
 }
 
+void displayIRDetected(int baselineVal, int deltaVal) {
+  char line1[17] = "IR DETECTED!";
+  char line2[17];
+
+  snprintf(line2, sizeof(line2), "B:%d D:%d", baselineVal, deltaVal);
+
+  writeToScreen(line1, line2);
+  delay(500);
+
+  writeToScreen("IR MODE ACTIVE", "Scanning...");
+}
+
 void RF() {
-  if (RFAnalogPin < 0) return;
-  int rfVal = analogRead(RFAnalogPin);
+  //ESP C5 conversion same as C6
+  //if (digitalRead(buttonPin) == HIGH) {
+  //checkModeButton();
+  //return;
+  //}
+  int value = analogRead(RFAnalogPin);
+  double Vin = value * 3.3 / 4095.0;
+  char line1[17] = "";
+  char line2[17] = "";
+  //printing to LCD
 
-  if (rfVal > 200) {
-    if (millis() - lastTrigger > triggerCooldown) {
-      lastTrigger = millis();
-      writeToScreen("RF Alert!", "Signal Detected");
+  snprintf(line1, sizeof(line1), "RF Reading: %1.3f", Vin);
+  if (Vin < 1.32) {
 
-      if (buzz_pin >= 0) tone(buzz_pin, 1500, 200);
-      if (sdReady) logEvent("RF Signal Detected");
-    }
-  }
+   //Serial.println(Vin);
+
+    return;
+  }  //timer loop
+  snprintf(line2, sizeof(line2), "RF : DETECTED");
+  delay(100);
+
+  Serial.println(line1);
+  writeToScreen(line1, line2);
+  SDwrite(1.3, Vin, millis(), "RF");
+  analogWrite(buzz_pin, maxVolume);
+  //writeToScreen("RF DETECTED", line1);
+  delay(500);
+  analogWrite(buzz_pin, 0);
 }
-
-void createLogFiles() {
-  if (!sdReady) return;
-  strcpy(logFile, "/syslog.txt");
-  strcpy(packetLog, "/pktlog.txt");
-
-  if (!SD.exists(logFile)) {
-    File f = SD.open(logFile, FILE_WRITE);
-    if (f) {
-      f.println("System Log Started");
-      f.close();
-    }
-  }
-}
-
-void logData(unsigned long time, int value) {
-  if (!sdReady) return;
-  File f = SD.open(logFile, FILE_APPEND);
-  if (f) {
-    f.print(time);
-    f.print(",");
-    f.println(value);
-    f.close();
-  }
-}
-
-void logEvent(const char* event) {
-  if (!sdReady) return;
-  File f = SD.open(logFile, FILE_APPEND);
-  if (f) {
-    f.print(millis());
-    f.print(": ");
-    f.println(event);
-    f.close();
-  }
-}
-
-void powerOn() {
-  if (buzz_pin < 0) return;
-  tone(buzz_pin, 800, 150);
-  delay(150);
-  tone(buzz_pin, 1200, 150);
-}
-
-void postCalibrate() {
-  if (buzz_pin < 0) return;
-  tone(buzz_pin, 1500, 200);
-}
-
-bool macEquals(const uint8_t* a, const uint8_t* b) {
-  for (int i = 0; i < 6; i++) {
-    if (a[i] != b[i]) return false;
-  }
-  return true;
-}
-
-void printMac(const uint8_t* mac) {
-  for (int i = 0; i < 6; i++) {
-    if (mac[i] < 16) Serial.print("0");
-    Serial.print(mac[i], HEX);
-    if (i < 5) Serial.print(":");
-  }
-  Serial.println();
-}
+// ============================================================
+// END
+// ============================================================
