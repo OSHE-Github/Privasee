@@ -1,5 +1,6 @@
 # Privasee
 
+<img width="2160" height="2880" alt="image" src="https://github.com/user-attachments/assets/60caeeb4-98bb-447c-a831-773961aaa1b1" />
 <img width="252" height="228" alt="image" src="https://github.com/user-attachments/assets/1a711cd9-5822-4293-a837-f769003cfcc8" />
 
 Privasee is a low-cost, portable hidden-camera detection system developed.
