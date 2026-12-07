@@ -11,35 +11,42 @@ The system investigates multiple detection techniques, combining infrared (IR) s
 
 # Current State
 <img width="801" height="538" alt="image" src="https://github.com/user-attachments/assets/a8111454-a73f-4e49-a4fb-f4e32a97b7c9" />
+**TODO UPDATE IMAGE ABOVE**
+
+**TODO PUT PCB IMAGE ON GITHUB**
 
 The current prototype includes:
-  
   - IR Detection 
   - RF detection
   - WiFi Download and Upload speed monitoring 
 
-  The system operates as a standalone or works with a laptop to detect cameras
+  The system operates as a standalone or works with a laptop or battery pack.
   
 # Features TBD -- JUST PASTED IMAGES OFF THE STATES FOR NOW -- WILL HAPPEN SOONTM
 
 ## Operation Cases
+### Start Messages
 <img width="2160" height="2880" alt="image" src="https://github.com/user-attachments/assets/d26e9a01-51cf-4dfc-a3fb-acd5e7fc6a40" />
 <img width="2160" height="2880" alt="image" src="https://github.com/user-attachments/assets/e4cc9d02-187c-48c2-af30-426bda059f2a" />
 
+### SD Card initalization
 <img width="2160" height="2880" alt="image" src="https://github.com/user-attachments/assets/e5750883-82e9-46c9-bb2b-dd88bac84269" />
 <img width="2160" height="2880" alt="image" src="https://github.com/user-attachments/assets/2bfddc36-5be2-4c4e-b5d5-f15e83342bc1" />
 <img width="2160" height="2880" alt="image" src="https://github.com/user-attachments/assets/69990372-eb28-4369-b103-ee6dc0a704e2" />
 <img width="2160" height="2880" alt="image" src="https://github.com/user-attachments/assets/57ec2821-c24e-463f-a7cd-ccae37d9c602" />
-
+### IR Calculation
 <img width="2160" height="2880" alt="image" src="https://github.com/user-attachments/assets/927ca79b-a0fa-4b88-828e-9d8f8f1212f7" />
 <img width="2160" height="2880" alt="image" src="https://github.com/user-attachments/assets/b2700ef6-339d-4b8d-91b5-f6796dce18f3" />
 
+### Wait for user to run
 <img width="2160" height="2880" alt="image" src="https://github.com/user-attachments/assets/bb32456d-a860-4cb0-848f-9c5ad636ac87" />
 
+### IR operations
 <img width="2160" height="2880" alt="image" src="https://github.com/user-attachments/assets/897442b1-a7d2-4803-b123-d14afc7d7126" />
 <img width="2160" height="2880" alt="image" src="https://github.com/user-attachments/assets/9ded2228-b4c1-4246-849e-c3c5d6c4d653" />
-
 <img width="2160" height="2880" alt="image" src="https://github.com/user-attachments/assets/26438e93-6938-48a8-a8f9-325a63ff0927" />
+
+### RF Operatins
 <img width="2160" height="2880" alt="image" src="https://github.com/user-attachments/assets/9e591016-31a5-4cb7-856d-df93f5927581" />
 
 ![Uploading image.png…]()
