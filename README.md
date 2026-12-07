@@ -67,7 +67,9 @@ The current prototype includes:
 ![Uploading image.png…]()
 
 
+# Detection Methods
 ## Infared Detection
+### Overview
   <img width="400" height="255" alt="image" src="https://github.com/user-attachments/assets/41054f2c-8e92-46ab-bc5c-76b67a3bffbe" />
 
 Many imaging and sensing systems make use of infrared (IR) light for active detection. While standard full-color cameras rely on visible light, some systems emit IR pulses and measure their reflection to detect objects or changes in the environment. Other systems, such as thermal imaging, instead detect existing heat sources and do not require emitted signals.
@@ -86,6 +88,11 @@ When the detected signal exceeds this threshold:
 This design allows the system to reliably detect IR pulses and convert them into a clear, real-time output signal. When integrated with a larger control loop, it can be used as an input for more complex sensing or decision-making systems.
   
   <img width="576" height="395" alt="image" src="https://github.com/user-attachments/assets/b2910b5c-a2af-43c0-b7f1-1f32abce7de4" />
+
+  ### Known issues (IR)
+
+  - Other IR Pulses such as a IR trigger off a remote, pointer, or other IR devices
+  - Calibrating under an IR pulse
 
 ## Radio Frequency
   Radio Frequency (RF) was chosen due to increasing amount of cameras connecting to Wifi. While connected to WiFi, cameras can capture vidoo and trasmit it. This makes it detectable for as it 
