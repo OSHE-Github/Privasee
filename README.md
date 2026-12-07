@@ -23,7 +23,7 @@ The current prototype includes:
   
 # Features TBD -- JUST PASTED IMAGES OFF THE STATES FOR NOW -- WILL HAPPEN SOONTM
 
-##Operation Cases
+## Operation Cases
 <img width="2160" height="2880" alt="image" src="https://github.com/user-attachments/assets/d26e9a01-51cf-4dfc-a3fb-acd5e7fc6a40" />
 <img width="2160" height="2880" alt="image" src="https://github.com/user-attachments/assets/e4cc9d02-187c-48c2-af30-426bda059f2a" />
 
