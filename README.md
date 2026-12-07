@@ -7,7 +7,6 @@ The goal of Privasee is to provide users with an accessible way to inspect envir
 The system investigates multiple detection techniques, combining infrared (IR) sensing, radio frequency (RF) detection at 2.4 GHz, and wireless network packet analysis at 2.4 GHz and 5 GHz to identify devices and signals that may be associated with hidden cameras.
 
 
-<img width="2160" height="2880" alt="image" src="https://github.com/user-attachments/assets/60caeeb4-98bb-447c-a831-773961aaa1b1" />
 <img width="2160" height="2880" alt="image" src="https://github.com/user-attachments/assets/c2dd5ab6-9b4d-46a9-836c-73708bffc5fe" />
 <img width="252" height="228" alt="image" src="https://github.com/user-attachments/assets/1a711cd9-5822-4293-a837-f769003cfcc8" />
 
