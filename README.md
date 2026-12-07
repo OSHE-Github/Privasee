@@ -64,7 +64,7 @@ The current prototype includes:
 - If no RF is detected displays previous screens.
 <img width="2160" height="2880" alt="image" src="https://github.com/user-attachments/assets/9e591016-31a5-4cb7-856d-df93f5927581" />
 
-![Uploading image.png…]()
+<img width="685" height="393" alt="image" src="https://github.com/user-attachments/assets/d94b4e09-6719-4d91-8547-f9baefcbcb36" />
 
 
 # Detection Methods
@@ -94,7 +94,7 @@ This design allows the system to reliably detect IR pulses and convert them into
   - Other IR Pulses such as a IR trigger off a remote, pointer, or other IR devices
   - Calibrating under an IR pulse
 
-## Radio Frequency
+## Radio Frequency ((UPDATE ADD KNOWN ISSUES))
   Radio Frequency (RF) was chosen due to increasing amount of cameras connecting to Wifi. While connected to WiFi, cameras can capture vidoo and trasmit it. This makes it detectable for as it 
   emits oscilalitng EWF waves that can be picked up. For this semester of the project, the prototype aims to target active cameras transmitting over 2.4GHz.
 
@@ -115,9 +115,11 @@ This design allows the system to reliably detect IR pulses and convert them into
   
   <img width="743" height="458" alt="RF Results" src="https://github.com/user-attachments/assets/89dfeb80-50a0-4d19-bc6f-934acf357de4" />
 
-## MAC Address Reading
-Many hidden cameras will connect to the internet to upload the videos/pictures they capture. The ESP32's built in WiFi Promiscuous mode can be used to capture packet information and do further analysis on packets in the area. This system only uses information available in IEEE 802.11 packet headers, such as the sending MAC address and data segment length. The ESP32 will also take an RSSI (Received Signal Strength Indicator) measurement when the packet is received. This data helps seperate each packet by a unique device identifier, and enables tracking of the changing signal stregth over time.
-The ESP is unable to differentiate between device types by using this information, limiting this features ability to identify hidden cameras. Though this is the case, the MAC addresses and RSSI can be used to located devices in the area that are connected to the internet. 
+## WiFi Reading (2.4GHz and 5GHz)
+- Looks at Upload and Download speed across the network
+- Reports the Download and Upload based off the following formulas.
+
+![Uploading image.png…]()
 
 # Tools Used
 
@@ -135,7 +137,7 @@ The ESP is unable to differentiate between device types by using this informatio
 
 # Assembly Instructions
 
-## RF
+## RF ((UPDATE))
 
 ### Antenna
 The SMA mount will be used as basis for the ground plane
