@@ -16,9 +16,9 @@ The system investigates multiple detection techniques, combining infrared (IR) s
 
 The current prototype includes:
   
-  - IR Detection
-  - Mac Adress Reading 
-  - RF detection (?)
+  - IR Detection 
+  - RF detection
+  - WiFi Download and Upload speed monitoring 
 
   The system operates as a standalone or works with a laptop to detect cameras
   
