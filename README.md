@@ -115,11 +115,17 @@ This design allows the system to reliably detect IR pulses and convert them into
   
   <img width="743" height="458" alt="RF Results" src="https://github.com/user-attachments/assets/89dfeb80-50a0-4d19-bc6f-934acf357de4" />
 
-## WiFi Reading (2.4GHz and 5GHz)
+## WiFi Reading (2.4GHz and 5GHz)\
+### Overview
 - Looks at Upload and Download speed across the network
 - Reports the Download and Upload based off the following formulas.
 
 ![Uploading image.png…]()
+
+### WIFi Flaws
+- Randomly stopped working and causing a bootloop
+- Resoures say power issue, tried different power sources and different cabals, no luck.
+- Has been left out of the final version for unexplanable behavior
 
 # Tools Used
 
