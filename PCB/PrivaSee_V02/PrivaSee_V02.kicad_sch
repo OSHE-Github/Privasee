@@ -3104,8 +3104,8 @@
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at -22.352 -0.254 0)
+			(property "Reference" "U6"
+				(at -0.254 -0.254 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -3115,7 +3115,7 @@
 				)
 			)
 			(property "Value" "ESP32-C5-DevKitC-1"
-				(at -11.938 -2.286 0)
+				(at -0.254 -2.794 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -3136,9 +3136,10 @@
 				)
 			)
 			(property "Datasheet" "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c5/esp32-c5-devkitc-1/user_guide.html"
-				(at 2.032 -54.61 0)
+				(at 0 -1.27 0)
 				(show_name no)
 				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -3275,7 +3276,7 @@
 				(pin bidirectional line
 					(at -25.4 -16.51 0)
 					(length 2.54)
-					(name "GPIO4/MTCK"
+					(name "GPIO0"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3298,7 +3299,7 @@
 				(pin bidirectional line
 					(at -25.4 -19.05 0)
 					(length 2.54)
-					(name "GPIO5/MTDO"
+					(name "GPIO1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3316,7 +3317,7 @@
 				(pin bidirectional line
 					(at -25.4 -21.59 0)
 					(length 2.54)
-					(name "GPIO0"
+					(name "GPIO6"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3338,7 +3339,7 @@
 				(pin bidirectional line
 					(at -25.4 -24.13 0)
 					(length 2.54)
-					(name "GPIO1"
+					(name "GPIO7"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3360,7 +3361,7 @@
 				(pin bidirectional line
 					(at -25.4 -26.67 0)
 					(length 2.54)
-					(name "GPIO27"
+					(name "GPIO8"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3378,7 +3379,7 @@
 				(pin bidirectional line
 					(at -25.4 -29.21 0)
 					(length 2.54)
-					(name "GPIO6"
+					(name "GPIO9"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3396,7 +3397,7 @@
 				(pin bidirectional line
 					(at -25.4 -31.75 0)
 					(length 2.54)
-					(name "GPIO7"
+					(name "GPIO10"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3623,7 +3624,7 @@
 				(pin bidirectional line
 					(at 25.4 -26.67 180)
 					(length 2.54)
-					(name "GPIO8"
+					(name "GPIO5"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3643,7 +3644,7 @@
 				(pin bidirectional line
 					(at 25.4 -24.13 180)
 					(length 2.54)
-					(name "GPIO9"
+					(name "GPIO4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3663,7 +3664,7 @@
 				(pin bidirectional line
 					(at 25.4 -21.59 180)
 					(length 2.54)
-					(name "GPIO10"
+					(name "GPIO27"
 						(effects
 							(font
 								(size 1.27 1.27)
