@@ -64,9 +64,6 @@ The current prototype includes:
 - If no RF is detected displays previous screens.
 <img width="2160" height="2880" alt="image" src="https://github.com/user-attachments/assets/9e591016-31a5-4cb7-856d-df93f5927581" />
 
-<img width="685" height="393" alt="image" src="https://github.com/user-attachments/assets/d94b4e09-6719-4d91-8547-f9baefcbcb36" />
-
-
 # Detection Methods
 ## Infared Detection
 ### Overview
@@ -119,6 +116,8 @@ This design allows the system to reliably detect IR pulses and convert them into
 ### Overview
 - Looks at Upload and Download speed across the network
 - Reports the Download and Upload based off the following formulas.
+<img width="685" height="393" alt="image" src="https://github.com/user-attachments/assets/d94b4e09-6719-4d91-8547-f9baefcbcb36" />
+
 
 ![Uploading image.png…]()
 
