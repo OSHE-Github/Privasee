@@ -22,7 +22,7 @@ The current prototype includes:
 
   The system operates as a standalone or works with a laptop or battery pack.
   
-# Features TBD -- JUST PASTED IMAGES OFF THE STATES FOR NOW -- WILL HAPPEN SOONTM
+# Features & Sceren States
 
 ## Operation Cases
 ### Start Messages 
