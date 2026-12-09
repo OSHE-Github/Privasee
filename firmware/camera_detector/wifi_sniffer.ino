@@ -1,4 +1,10 @@
+/*
+DISCLAMBER
 
+UNKOWN BUG CAUSING A BOOTLOOP WITH THIS SOFTWARE. MAY BE ANOTHER ISSUE BUT IT HAPPENS AT THE WIIF.BEGIN COMMAND
+
+PLEASE US camera_detector.ino
+*/
   #include <SD.h>
   #include <SPI.h>
   #include <Arduino.h>
