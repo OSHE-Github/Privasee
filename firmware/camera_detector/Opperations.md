@@ -1,7 +1,7 @@
-#Software opperations
+# Software opperations
 
 - Launch file  in Aurdino IDE
-- Download ESP boards for aurdino IDE ( esp32 by Espressif Systems)
+- Download ESP boards for aurdino IDE ( (esp32 by Espressif Systems, 3.3.12)[https://github.com/johnrickman/LiquidCrystal_I2C])
 
 - Download AUridno libaries
 
