@@ -16,8 +16,8 @@ PLEASE US camera_detector.ino
   // WIFI SETTINGS
   // ============================================================
 
-  const char* ssid = "MilfHouse"; // your wifi here
-  const char* password = "shortpant372"; // your wifi here  
+  const char* ssid = ""; // your wifi here
+  const char* password = ""; // your wifi here  
 
   // ============================================================
   // DECLARING STEADY VARIABLES
