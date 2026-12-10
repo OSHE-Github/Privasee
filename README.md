@@ -22,9 +22,9 @@ The current prototype includes:
 
   The system operates as a standalone or works with a laptop or battery pack.
   
-# Features & Sceren States
+# Features & Screen States
 
-
+Moved into Operations.md in documentation
 
 # Detection Methods
 ## Infared Detection
