@@ -24,7 +24,8 @@ The current prototype includes:
   
 # Features & Screen States
 
-Moved into Operations.md in documentation
+Moved into [Operations.md](https://github.com/OSHE-Github/Privasee/blob/main/Documentation/Opperations.md) in documentation
+
 
 # Detection Methods
 ## Infared Detection
