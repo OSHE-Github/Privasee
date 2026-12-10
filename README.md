@@ -32,18 +32,18 @@ Moved into [Operations.md](https://github.com/OSHE-Github/Privasee/blob/main/Doc
 ### Overview
   <img width="400" height="255" alt="image" src="https://github.com/user-attachments/assets/41054f2c-8e92-46ab-bc5c-76b67a3bffbe" />
 
-Many imaging and sensing systems make use of infrared (IR) light for active detection. While standard full-color cameras rely on visible light, some systems emit IR pulses and measure their reflection to detect objects or changes in the environment. Other systems, such as thermal imaging, instead detect existing heat sources and do not require emitted signals.
-
-This circuit focuses on detecting active IR pulses from an external source.
+Many imaging and sensing systems make use of infrared (IR) light for active detection. Some systems emit IR pulses and measure their reflection to detect objects or changes in the environment. THis circuit is looking for an IR pulse and reading how strong the symbol is.
 
 Using the logic shown in the diagram above, the system monitors for the presence of an incoming IR signal and responds when a valid pulse is detected.
 
 The circuit below implements this detection mechanism. An IR sensor (photodiode or phototransistor) converts incoming infrared light into an electrical signal. This signal is then conditioned and amplified so it can be evaluated against a threshold.\
 
 When the detected signal exceeds this threshold:
-  - The circuit switches states
-  - A control response is triggered
+
+The circuit switches states, A control response is triggered
   - A buzzer is activated to indicate detection
+  - The screen reflects the IR value
+  - The user can then deduce if there is a active IR pulse in the area, representign a camera.
 
 This design allows the system to reliably detect IR pulses and convert them into a clear, real-time output signal. When integrated with a larger control loop, it can be used as an input for more complex sensing or decision-making systems.
   
