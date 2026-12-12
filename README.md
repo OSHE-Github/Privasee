@@ -1,4 +1,3 @@
-<img width="1066" height="499" alt="Privasee_RF_Kicad_Schematic" src="https://github.com/user-attachments/assets/c2ffb650-5d03-4dd8-a23f-d88b989e37a7" />
 # Privasee
 
 <img width="2160" height="2880" alt="image" src="https://github.com/user-attachments/assets/60caeeb4-98bb-447c-a831-773961aaa1b1" />
