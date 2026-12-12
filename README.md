@@ -55,8 +55,7 @@ This design allows the system to reliably detect IR pulses and convert them into
   - Calibrating under an IR pulse
 
 ## Radio Frequency ((UPDATE ADD KNOWN ISSUES))
-  Radio Frequency (RF) was chosen due to increasing amount of cameras connecting to Wifi. While connected to WiFi, cameras can capture vidoo and trasmit it. This makes it detectable for as it 
-  emits oscilalitng EWF waves that can be picked up. For this semester of the project, the prototype aims to target active cameras transmitting over 2.4GHz.
+  Radio Frequency (RF) was chosen due to increasing amount of cameras connecting to Wifi. More specifically, the 2.4GHz band is chosen since it is easily accessible. 
 
   <img width="454" height="462" alt="image" src="https://github.com/user-attachments/assets/0c2b6646-c3a5-4613-9b5b-eb8f44e73486" />
 
