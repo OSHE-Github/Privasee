@@ -1,3 +1,4 @@
+<img width="1066" height="499" alt="Privasee_RF_Kicad_Schematic" src="https://github.com/user-attachments/assets/c2ffb650-5d03-4dd8-a23f-d88b989e37a7" />
 # Privasee
 
 <img width="2160" height="2880" alt="image" src="https://github.com/user-attachments/assets/60caeeb4-98bb-447c-a831-773961aaa1b1" />
@@ -55,25 +56,34 @@ This design allows the system to reliably detect IR pulses and convert them into
   - Calibrating under an IR pulse
 
 ## Radio Frequency ((UPDATE ADD KNOWN ISSUES))
-  Radio Frequency (RF) was chosen due to increasing amount of cameras connecting to Wifi. More specifically, the 2.4GHz band is chosen since it is easily accessible. 
+  Radio Frequency (RF) was chosen due to increasing amount of cameras connecting to Wifi. More specifically, the 2.4GHz band is chosen since it is easily accessible. Additionally. Bluetooth a
+  operates on this band making bluetooth compatible devices detectable.
 
-  <img width="454" height="462" alt="image" src="https://github.com/user-attachments/assets/0c2b6646-c3a5-4613-9b5b-eb8f44e73486" />
+  Similar to IR, the intended purpose of this circuit is to output a DC output when a threshold is reached. Primarily, the diodes of the circuit serve to rectify the incoming AC signal of the 
+  RF device. On negative half cycles, the signal is rectified by D2 and stored in C2. On the positive half cycle, the incoming signal as well as charge stored in C2 is passed through D1 which
+  results in the DC output.
+  
+  <img width="1066" height="499" alt="Privasee_RF_Kicad_Schematic" src="https://github.com/user-attachments/assets/b4664c03-1e74-442a-bfa0-9c8f7a985263" />
 
 ### Antenna
-  In order to start detecting signal a proper antenna is needed. The antenna will be responsible for picking up wifi signals that devices emit. In this case, the antenna must tuned to a
-  resonance frequency of 2.4GHz. With proper tuning, the antenna will pick up these wifi signals more efficiently and this will result in a higher AC voltage.
+  In order to start detecting signal a proper antenna is needed. The antenna will be responsible for picking up wifi signals that devices emit. In this case, the antenna used was a 2.4Ghz 
+  monopole antenna that can be attached to an SMA mount. The circuit is also centered around a 50 ohm impedance antenna.
 
 ### Diode Rectification
-  Achieving high AC voltage make it much easier to amplify and notice difference in detection. A limiting factor of this AC voltage is that it is operating at 2.4GHz which is much more than
-  what the LM358 can support. To amend this, a BAT41 diode was used to help rectify the AC voltage into DC voltage. Advantages of this include readable and processable voltage by the Op amp.
-  Downsides of this diode involve voltage drops which results in a weaker signal. A capacitor and resistor is needed in parallel with the rectified diode voltage output in order to “hold” the
-  DC voltage so it can be amplified by the OP Amp.
+  Didoes that were chosen were BAT15s. These are more than capable of handling a 2.4Ghz signal. Even though the incoming AC signal is weak compared to a standard diode turn on voltage 
+  (EXA 0.3V), the AC signal operated within the squared law region of the diode which allows the signal to pass.
 
-### Amplfication
-  As mentioned earlier, amplification is needed to help create a more readable voltage. This it utilizing an LM358 Op amp in a non-inverting configuration. 
+### Amplification
+  A potentiometer was added to adjust voltage gain values. Amplification can theoretically be from 1-100x of the DC output of the RF circuit but won't exceed the op amp's capabilities. The
+  primary function of this potentiometer helps adjust the range of wifi detection.
+
+  <img width="528" height="509" alt="image" src="https://github.com/user-attachments/assets/aeb396d7-7fc4-470c-a507-85707dff2401" />
   
-  <img width="743" height="458" alt="RF Results" src="https://github.com/user-attachments/assets/89dfeb80-50a0-4d19-bc6f-934acf357de4" />
-
+### Known Issues
+  -Multiple Wifi devices in close proximity to each other will make it hard to determine a specific device within range.
+  -2.4Ghz also includes anything within the frequency range including microwaves
+  -Devices connected via Ethernet/physical connections cannot be detected.
+  
 ## WiFi Reading (2.4GHz and 5GHz)\
 ### Overview
 - Looks at Upload and Download speed across the network
@@ -98,7 +108,7 @@ This design allows the system to reliably detect IR pulses and convert them into
   Git Desktop  
 
 ### Hardware
-  Solder Iron Station  
+  Solder Iron Station
   Wire Cutters  
   Wire Crimpers  
 
@@ -106,24 +116,13 @@ This design allows the system to reliably detect IR pulses and convert them into
 
 ## RF ((UPDATE))
 
-### Antenna
-The SMA mount will be used as basis for the ground plane
-Cut two lengths of copper wire to 33mm  
-Cut longer than intended length adjustments/tuning can be made afterwords  
-Solder one length of the copper wire to the signal pin forming a 90 degree angle  
-Solder another length to the SMA mount leg pointing in the opposite direction of the signal pin  
-
 ### Board Assembly
-Using the schematic for RF assemble the parts on to the protoboard  
-Minimize amount of solder used components connecting into V+  
-This includes the antenna, BAT41 diode, 1nF capacitor, 1Mohm resistor, and LM358 Op amp  
+Using the schematic for RF, assemble the parts on to the PCB
+Careful soldering required due to small size factor of components
+Minimize amount of solder used when connecting components
+Thermal paste/hot air gun method is preferred 
 
 # Other catagories
-
-### RF Flaws
-A big issue with the RF side of this project revolved around a poor testing environment. The testing environment of RF was near an oscilloscope scope which constantly emitted EMF waves. These radiating waves from the oscilloscope cause the antenna on the breadboard to pick up a much stronger signal that what was expected on a 2.4ghz band. This error was caught later on in the semester and resulted in a more rushed prototype of what is currently featured above. While the concept of RF detection is proved, there are underdeveloped areas of RF which include antenna creation and op amp gain. Additionally factors such as parasitic capacitance and type of boards used were not analyzed as well.
-
-The current graph shows some post error data of the current prototype. While this does display a correlation of RF being detected, the gain actual gain is really low. This is mainly due to the BAT41 diode used which did rectify the voltage but resulted in a 0.3V drop. Due to passive antennas not outputting much voltage, there was not a large amount of rectified voltage to be amplified by the op amp. 
 
 #Appendex
 - [Bill of Materials (BOM)](Documentation/BOM.md)
