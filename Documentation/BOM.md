@@ -18,20 +18,20 @@ This Bill of Materials summarizes all components required to assemble the Privas
 
 ---
 
-## RF Module
+## RF Module (parts are updated but not the prices for some components [Digikey orders page was broken]. Other info is updating link from 3.3v to 5v boost converter)
 
 | # | Part Name         | Individual Cost | QTY | Total Cost | Link |
 | - | ----------------- | --------------- | --- | ---------- | ---- |
-| 1 | Antenna Mount     | $3.86           | 1   | $3.86      | https://www.digikey.com/en/products/detail/molex/0732511153/11305709 |
-| 2 | Copper Wire Spool | ~$7.00          | 1   | ~$7.00     | Lab Resource |
-| 3 | SMA M-M Adapter   | $6.95           | 1   | $6.95      | https://www.amazon.com/dp/B0BWJGQC9M |
-| 4 | BAT41 Diode       | $0.15           | 2   | $0.30      | https://www.digikey.com/en/products/detail/stmicroelectronics/BAT41/603518 |
-| 5 | 1nF Capacitor     | $0.38           | 1   | $0.38      | https://www.digikey.com/en/products/detail/kemet/C320C102K3G5TA/6656382 |
-| 6 | 1M Resistor       | $0.10           | 1   | $0.10      | https://www.digikey.com/en/products/detail/stackpole-electronics-inc/CF14JT1M00/1741316 |
-| 7 | 10k Resistor      | $0.10           | 1   | $0.10      | https://www.digikey.com/en/products/detail/stackpole-electronics-inc/CF14JT10K0/1741265 |
-| 8 | 1k Resistor       | $0.10           | 1   | $0.10      | https://www.digikey.com/en/products/detail/stackpole-electronics-inc/CF14JT1K00/1741314 |
-| 9 | Header Pin Pack   | $3.29           | 1   | $3.29      | https://www.digikey.com/en/products/detail/aries-electronics/14-0600-21/49895 |
-|10 | Protoboard        | ~$5.00          | 1   | ~$5.00     | Lab Resource |
+| 1 | Antenna Mount     | $4.92           | 1   | $4.92      | https://www.digikey.com/en/products/detail/vishay-dale/CRCW0603100RFKEA/1174554 |
+| 2 | 2.4GHz Antenna    | ~$3.00          | 1   | ~$3.00     | https://www.digikey.com/en/products/detail/inventek-systems/W24-ASMA-M/4959494 |
+| 3 | .22pf Capacitor   | $0.10           | 1   | $0.10      | https://www.digikey.com/en/products/detail/murata-electronics/GJM1555C1HR22BB01D/11618388 |
+| 4 | 9.1nF Inductor    | $0.12           | 1   | $0.12      | https://www.digikey.com/en/products/detail/murata-electronics/LQW15AN9N1H00D/2594969 |
+| 5 | 4.7pF Capacitor   | $0.10           | 1   | $0.10      | https://www.digikey.com/en/products/detail/murata-electronics/GJM1555C1H4R7CB01D/702293 |
+| 6 | BAT15 Diodes      | $0.48           | 2   | $0.96      | https://www.digikey.com/en/products/detail/infineon-technologies/BAT1502ELE6327XTMA1/5959844 |
+| 7 | 3nF Capacitor     | $0.10           | 1   | $0.10      | https://www.digikey.com/en/products/detail/stackpole-electronics-inc/CF14JT10K0/1741265 |
+| 8 | 100k Resistor     | $0.10           | 1   | $0.10      | https://www.digikey.com/en/products/detail/stackpole-electronics-inc/CF14JT1K00/1741314 |
+| 9 | 10k Potentiometer | $3.29           | 1   | $3.29      | https://www.digikey.com/en/products/detail/aries-electronics/14-0600-21/49895 |
+|10 | 100 Resistor      | ~$5.00          | 2   | ~$5.00     | Lab Resource |
 
 **Subtotal: ~$27.08**
 
