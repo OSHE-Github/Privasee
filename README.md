@@ -54,7 +54,7 @@ This design allows the system to reliably detect IR pulses and convert them into
   - Other IR Pulses such as a IR trigger off a remote, pointer, or other IR devices
   - Calibrating under an IR pulse
 
-## Radio Frequency ((UPDATE ADD KNOWN ISSUES))
+## Radio Frequency
   Radio Frequency (RF) was chosen due to increasing amount of cameras connecting to Wifi. More specifically, the 2.4GHz band is chosen since it is easily accessible. Additionally. Bluetooth a
   operates on this band making bluetooth compatible devices detectable.
 
@@ -68,6 +68,9 @@ This design allows the system to reliably detect IR pulses and convert them into
   In order to start detecting signal a proper antenna is needed. The antenna will be responsible for picking up wifi signals that devices emit. In this case, the antenna used was a 2.4Ghz 
   monopole antenna that can be attached to an SMA mount. The circuit is also centered around a 50 ohm impedance antenna.
 
+### Component selection
+  All RF components of the circuit before rectification are SMD 402 size. Due to parasitics with bigger components/traces, this size factor was chosen as it can be soldered by hand. 
+  
 ### Diode Rectification
   Didoes that were chosen were BAT15s. These are more than capable of handling a 2.4Ghz signal. Even though the incoming AC signal is weak compared to a standard diode turn on voltage 
   (EXA 0.3V), the AC signal operated within the squared law region of the diode which allows the signal to pass.
@@ -80,7 +83,7 @@ This design allows the system to reliably detect IR pulses and convert them into
   
 ### Known Issues
   -Multiple Wifi devices in close proximity to each other will make it hard to determine a specific device within range.
-  -2.4Ghz also includes anything within the frequency range including microwaves
+  -2.4Ghz also includes anything within the frequency range including microwaves and bluetooth smart devices.
   -Devices connected via Ethernet/physical connections cannot be detected.
   
 ## WiFi Reading (2.4GHz and 5GHz)\
@@ -90,7 +93,7 @@ This design allows the system to reliably detect IR pulses and convert them into
 <img width="685" height="393" alt="image" src="https://github.com/user-attachments/assets/d94b4e09-6719-4d91-8547-f9baefcbcb36" />
 
 
-![Uploading image.png…]()
+<img width="1113" height="761" alt="image" src="https://github.com/user-attachments/assets/4307d8c7-8520-416a-a2bc-6603f74945da" />
 
 ### WIFi Flaws
 - Randomly stopped working and causing a bootloop
@@ -105,6 +108,7 @@ This design allows the system to reliably detect IR pulses and convert them into
   KiCad  
   OnShape  
   Git Desktop  
+  QSpice simulation
 
 ### Hardware
   Solder Iron Station
@@ -112,14 +116,18 @@ This design allows the system to reliably detect IR pulses and convert them into
   Wire Crimpers  
 
 # Assembly Instructions
+  Kicad project file under the PCB folder includes schematic and PCB. Besides the RF portion of the board, most components featured on the board can be soldered with an iron. Particularly for
+  the ESP32, pin headers are recommended. Power switch of the board require a wire from the pads the legs of the powerswitch. Wires are also used to connect the LCD to its corresponding pins
+  on the 12 pin connector.
 
-## RF ((UPDATE))
+### RF Specific
+-Recommended to solder SMD 402 components first before the mount to give ample space
+-Minimize amount of solder used when connecting components. More solder can result in more parasitic capacitance
+-Thermal paste/hot air gun method is preferred 
 
-### Board Assembly
-Using the schematic for RF, assemble the parts on to the PCB
-Careful soldering required due to small size factor of components
-Minimize amount of solder used when connecting components
-Thermal paste/hot air gun method is preferred 
+<img width="1113" height="761" alt="image" src="https://github.com/user-attachments/assets/93b879ec-7753-4e3c-9930-7f3cf6ae03d0" />
+
+<img width="741" height="840" alt="image" src="https://github.com/user-attachments/assets/2bb62b6f-0da0-407e-af28-a0b9a19ca91e" />
 
 # Other catagories
 
