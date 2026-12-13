@@ -125,8 +125,6 @@ This design allows the system to reliably detect IR pulses and convert them into
 -Minimize amount of solder used when connecting components. More solder can result in more parasitic capacitance
 -Thermal paste/hot air gun method is preferred 
 
-<img width="1113" height="761" alt="image" src="https://github.com/user-attachments/assets/93b879ec-7753-4e3c-9930-7f3cf6ae03d0" />
-
 <img width="741" height="840" alt="image" src="https://github.com/user-attachments/assets/2bb62b6f-0da0-407e-af28-a0b9a19ca91e" />
 
 # Other catagories
