@@ -3,21 +3,23 @@
 <img width="2160" height="2880" alt="image" src="https://github.com/user-attachments/assets/60caeeb4-98bb-447c-a831-773961aaa1b1" />
 <img width="252" height="228" alt="image" src="https://github.com/user-attachments/assets/1a711cd9-5822-4293-a837-f769003cfcc8" />
 
-Privasee is a low-cost, portable hidden-camera detection system developed.
+Privasee is a low-cost, portable hidden-camera detection system designed to help users inspect private environments such as hotel rooms, Airbnb rentals, and other temporary accommodations.
 
-The goal of Privasee is to provide users with an accessible way to inspect environments such as hotel rooms, Airbnb rentals, and other private spaces for potentially hidden cameras. While doing this havign a total unit price of 61.49
+The project combines multiple detection techniques to identify potential indicators of hidden cameras, with an emphasis on affordability, portability, and accessibility.
 
-The system investigates multiple detection techniques, combining infrared (IR) sensing, radio frequency (RF) detection at 2.4 GHz, and wireless network packet analysis at 2.4 GHz and 5 GHz to identify devices and signals that may be associated with hidden cameras.
+Estimated Unit Cost: $61.49
+
 
 # Current State
 <img width="1113" height="761" alt="image" src="https://github.com/user-attachments/assets/4307d8c7-8520-416a-a2bc-6603f74945da" />
 
 <img width="741" height="840" alt="image" src="https://github.com/user-attachments/assets/2bb62b6f-0da0-407e-af28-a0b9a19ca91e" />
 
-The current prototype includes:
-  - IR Detection 
-  - RF detection
-  - WiFi Download and Upload speed monitoring 
+The system investigates three detection approaches:
+
+  - Infrared (IR) Detection: Identifies infrared light pulses that may originate from cameras using IR illumination.
+  - Radio Frequency (RF) Detection: Detects RF energy in the 2.4 GHz frequency band, which is commonly used by Wi-Fi and Bluetooth devices.
+  - Wi-Fi Monitoring (Experimental): Investigates network activity through upload and download speed measurements across 2.4 GHz and 5 GHz networks.
 
   The system operates as a standalone or works with a laptop or battery pack.
   
