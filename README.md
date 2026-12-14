@@ -11,9 +11,7 @@ The system investigates multiple detection techniques, combining infrared (IR) s
 
 # Current State
 <img width="801" height="538" alt="image" src="https://github.com/user-attachments/assets/a8111454-a73f-4e49-a4fb-f4e32a97b7c9" />
-**TODO UPDATE IMAGE ABOVE**
-
-**TODO PUT PCB IMAGE ON GITHUB**
+<img width="741" height="840" alt="image" src="https://github.com/user-attachments/assets/2bb62b6f-0da0-407e-af28-a0b9a19ca91e" />
 
 The current prototype includes:
   - IR Detection 
