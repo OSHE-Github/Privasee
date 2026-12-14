@@ -18,7 +18,7 @@ This Bill of Materials summarizes all components required to assemble the Privas
 
 ---
 
-## RF Module (parts are updated but not the prices for some components [Digikey orders page was broken]. Other info is updating link from 3.3v to 5v boost converter)
+## RF Module 
 
 | # | Part Name         | Individual Cost | QTY | Total Cost | Link |
 | - | ----------------- | --------------- | --- | ---------- | ---- |
@@ -30,10 +30,10 @@ This Bill of Materials summarizes all components required to assemble the Privas
 | 6 | BAT15 Diodes      | $0.48           | 2   | $0.96      | https://www.digikey.com/en/products/detail/infineon-technologies/BAT1502ELE6327XTMA1/5959844 |
 | 7 | 3nF Capacitor     | $0.10           | 1   | $0.10      | https://www.digikey.com/en/products/detail/stackpole-electronics-inc/CF14JT10K0/1741265 |
 | 8 | 100k Resistor     | $0.10           | 1   | $0.10      | https://www.digikey.com/en/products/detail/stackpole-electronics-inc/CF14JT1K00/1741314 |
-| 9 | 10k Potentiometer | $3.29           | 1   | $3.29      | https://www.digikey.com/en/products/detail/aries-electronics/14-0600-21/49895 |
-|10 | 100 Resistor      | ~$5.00          | 2   | ~$5.00     | Lab Resource |
+| 9 | 10k Potentiometer | $4.01           | 1   | $4.01      | https://www.digikey.com/en/products/detail/bourns-inc/3310Y-001-103L/1088215 |
+|10 | 100 Resistor      | $0.10           | 2   | $0.20      | https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RNCP1206FTD100R/2240316 |
 
-**Subtotal: ~$27.08**
+**Subtotal: ~$13.61**
 
 ---
 
@@ -66,6 +66,5 @@ This Bill of Materials summarizes all components required to assemble the Privas
 ## Notes
 
 - RF subtotal corrected and expanded for missing components
-- BAT41 diode quantity updated to match total cost
 - Standardized resistor pricing where missing
 - All links preserved for sourcing and procurement
