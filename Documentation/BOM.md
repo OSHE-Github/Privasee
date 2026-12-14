@@ -31,13 +31,13 @@ Prices marked with `~` are estimates and should be verified at checkout.
 | 4 | 9.1nH Inductor | $0.12 | 1 | $0.12 | [DigiKey](https://www.digikey.com/en/products/detail/murata-electronics/LQW15AN9N1H00D/2594969) |
 | 5 | 4.7pF Capacitor | $0.10 | 1 | $0.10 | [DigiKey](https://www.digikey.com/en/products/detail/murata-electronics/GJM1555C1H4R7CB01D/702293) |
 | 6 | 22pF Capacitor | $0.10 | 1 | $0.10 | [DigiKey](https://www.digikey.com/en/products/detail/murata-electronics/GJM1555C1H220FB01D/7362929) |
-| 7 | BAT15-04W Schottky Diode | $0.48 | 2 | $0.96 | [DigiKey](https://www.digikey.com/en/products/detail/infineon-technologies/BAT1504WH6327XTSA1/2337531) |
+| 7 | BAT15-04W Schottky Diode | $0.48 | 1 | $0.46 | [DigiKey](https://www.digikey.com/en/products/detail/infineon-technologies/BAT1504WH6327XTSA1/2337531) |
 | 8 | 100kΩ Resistor (0402) | $0.10 | 1 | $0.10 | [DigiKey](https://www.digikey.com/en/products/detail/yageo/RT0402BRE07100KL/1069443) |
 | 9 | 10kΩ Resistor (0402) | $0.10 | 1 | $0.10 | [DigiKey](https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RMCF0402FT10K0/1761433) |
 | 10 | 10k Potentiometer | $4.01 | 1 | $4.01 | [DigiKey](https://www.digikey.com/en/products/detail/bourns-inc/3310Y-001-103L/1088215) |
 | 11 | 100Ω Resistor (0603) | $0.10 | 2 | $0.20 | [DigiKey](https://www.digikey.com/en/products/detail/vishay-dale/CRCW0603100RFKEA/1174554) |
 
-**Subtotal: ~$10.79**
+**Subtotal: ~$10.33**
 
 ---
 
@@ -64,17 +64,13 @@ Prices marked with `~` are estimates and should be verified at checkout.
 | Category | Cost |
 | -------- | ---- |
 | Main Board | ~$43.52 |
-| RF Module | ~$10.79 |
+| RF Module | ~$10.33 |
 | IR Module | ~$7.18 |
 
-### **Estimated Total Cost: ~$61.49**
+### **Estimated Total Cost: ~$61.03**
 ---
 
 ## Notes
 
-- Prices marked `~` are estimates; all others were taken from prior BOM values or distributor listings.
-- The BAT15-04W is a dual-diode package; if one package covers both D1 and D2 in the schematic, quantity can be reduced to 1.
-- Power module is listed as DFR0569 to match the PCB (U4); confirm against the schematic, which may still reference DFR0568.
-- Corrected the inductor value to 9.1nH (previously listed as nF).
-- Updated resistor, switch, and antenna connector parts to match the current schematic.
+- Prices marked `~` are estimates;
 - All links preserved for sourcing and procurement.
