@@ -135,6 +135,8 @@ This design allows the system to reliably detect IR pulses and convert them into
 
 # Refrences
 [1] “IR cameras - how they work and how to use them,” Sensorland.com, 2026. https://www.sensorland.com/HowPage105.html (accessed Apr. 20, 2026).
+[2] "Voltage Multiplier," ElectronicsTutorials, 2026. https://www.electronics-tutorials.ws/blog/voltage-multiplier-circuit.html (accessed Aug. 31, 2026).
+[3] Mila. "RF PCB Design Guide: Layout, Stackup, Routing and Manufacturing Best Practices, " PCBWay, 2026. https://www.pcbway.com/blog/PCB_Design_Layout/RF_PCB_Design_Guide_Layout_Stackup_Routing_and_Manufacturing_Best_Practices_ff5bdf4f.html (accessed Sep. 9, 2026)
 
 ‌
 
