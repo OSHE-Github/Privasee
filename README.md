@@ -60,6 +60,8 @@ This design allows the system to reliably detect IR pulses and convert them into
   Similar to IR, the intended purpose of this circuit is to output a DC output when a threshold is reached. Primarily, the diodes of the circuit serve to rectify the incoming AC signal of the 
   RF device. On negative half cycles, the signal is rectified by D2 and stored in C2. On the positive half cycle, the incoming signal as well as charge stored in C2 is passed through D1 which
   results in the DC output.
+
+  Recommended range for this device is <3 feet. This helps identify if a wifi emitting device is nearby. Range/power detection is adjustable via potentiometer.
   
   <img width="1066" height="499" alt="Privasee_RF_Kicad_Schematic" src="https://github.com/user-attachments/assets/b4664c03-1e74-442a-bfa0-9c8f7a985263" />
 
@@ -75,8 +77,8 @@ This design allows the system to reliably detect IR pulses and convert them into
   (EXA 0.3V), the AC signal operated within the squared law region of the diode which allows the signal to pass.
 
 ### Amplification
-  A potentiometer was added to adjust voltage gain values. Amplification can theoretically be from 1-100x of the DC output of the RF circuit but won't exceed the op amp's capabilities. The
-  primary function of this potentiometer helps adjust the range of wifi detection.
+  A potentiometer was added to adjust voltage gain values. Amplification can theoretically be from 1-100x of the DC output of the RF circuit but won't exceed the op amp's capabilities (VCC is 
+  powered by 3.3V. The primary function of this potentiometer helps adjust the range of wifi detection.
 
   <img width="528" height="509" alt="image" src="https://github.com/user-attachments/assets/aeb396d7-7fc4-470c-a507-85707dff2401" />
   
