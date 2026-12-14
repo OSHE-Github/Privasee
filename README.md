@@ -10,7 +10,8 @@ The goal of Privasee is to provide users with an accessible way to inspect envir
 The system investigates multiple detection techniques, combining infrared (IR) sensing, radio frequency (RF) detection at 2.4 GHz, and wireless network packet analysis at 2.4 GHz and 5 GHz to identify devices and signals that may be associated with hidden cameras.
 
 # Current State
-<img width="801" height="538" alt="image" src="https://github.com/user-attachments/assets/a8111454-a73f-4e49-a4fb-f4e32a97b7c9" />
+<img width="1113" height="761" alt="image" src="https://github.com/user-attachments/assets/4307d8c7-8520-416a-a2bc-6603f74945da" />
+
 <img width="741" height="840" alt="image" src="https://github.com/user-attachments/assets/2bb62b6f-0da0-407e-af28-a0b9a19ca91e" />
 
 The current prototype includes:
@@ -89,9 +90,6 @@ This design allows the system to reliably detect IR pulses and convert them into
 - Looks at Upload and Download speed across the network
 - Reports the Download and Upload based off the following formulas.
 <img width="685" height="393" alt="image" src="https://github.com/user-attachments/assets/d94b4e09-6719-4d91-8547-f9baefcbcb36" />
-
-
-<img width="1113" height="761" alt="image" src="https://github.com/user-attachments/assets/4307d8c7-8520-416a-a2bc-6603f74945da" />
 
 ### WIFi Flaws
 - Randomly stopped working and causing a bootloop
