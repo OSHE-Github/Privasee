@@ -7,8 +7,7 @@ Privasee is a low-cost, portable hidden-camera detection system designed to help
 
 The project combines multiple detection techniques to identify potential indicators of hidden cameras, with an emphasis on affordability, portability, and accessibility.
 
-Estimated Unit Cost: $61.49
-
+Estimated Unit Cost: $61.03
 
 # Current State
 <img width="1113" height="761" alt="image" src="https://github.com/user-attachments/assets/4307d8c7-8520-416a-a2bc-6603f74945da" />
