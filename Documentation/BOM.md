@@ -16,8 +16,8 @@ Prices marked with `~` are estimates and should be verified at checkout.
 | 4 | Buck/Boost Converter (DFR0569) | ~$3.12 | 1 | ~$3.12 | [DigiKey](https://www.digikey.com/en/products/detail/dfrobot/DFR0569/9559259) |
 | 5 | AA Battery Holder | $1.80 | 1 | $1.80 | [DigiKey](https://www.digikey.com/en/products/detail/mpd-memory-protection-devices/BC2AAW/2190080) |
 | 6 | SPI Display Module (Hosyond) | ~$12.99 | 1 | ~$12.99 | [Amazon](https://www.amazon.com/Hosyond-Display-Module-Arduino-Raspberry/dp/B0BWTFN9WF) |
-| 7 | Buzzer (BZ1) | TBD | 1 | TBD | TBD |
-| 8 | Additional Amazon Part (B0G6ZTLWKD) | TBD | 1 | TBD | [Amazon](https://www.amazon.com/dp/B0G6ZTLWKD) |
+| 7 | ESP32-C5-DevKitC-1-N8R8 Dev Board | ~$16.00 | 1 | ~$16.00 | [DigiKey](https://www.digikey.com/en/products/detail/espressif-systems/ESP32-C5-DEVKITC-1-N8R8/28718162) |
+| 8 | Piezo Buzzer (Same Sky CPT-1207-3TH) | ~$0.61 | 1 | ~$0.61 | [DigiKey](https://www.digikey.com/en/products/detail/same-sky-formerly-cui-devices/CPT-1207-3TH/27500835) |
 
 **Subtotal: ~$34.91** (excludes TBD items)
 
