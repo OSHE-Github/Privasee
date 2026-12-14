@@ -10,17 +10,15 @@ Prices marked with `~` are estimates and should be verified at checkout.
 
 | # | Part Name | Individual Cost | QTY | Total Cost | Link |
 | - | --------- | --------------- | --- | ---------- | ---- |
-| 1 | ESP32-C6 Dev Board | $8.00 | 1 | $8.00 | [DigiKey](https://www.digikey.com/en/products/detail/espressif-systems/ESP32-C6-DEVKITM-1-N4/18667011) |
+| 1 | ESP32-C5-DevKitC-1-N8R8 Dev Board | ~$16.00 | 1 | ~$16.00 | [DigiKey](https://www.digikey.com/en/products/detail/espressif-systems/ESP32-C5-DEVKITC-1-N8R8/28718162) |
 | 2 | Micro SD Breakout | $7.50 | 1 | $7.50 | [DigiKey](https://www.digikey.com/en/products/detail/adafruit-industries-llc/254/5761230) |
 | 3 | Slide Switch (C&K D6R90-F2-LFS) | ~$1.50 | 1 | ~$1.50 | [DigiKey](https://www.digikey.com/en/products/detail/c-k/D6R90-F2-LFS/1466352) |
 | 4 | Buck/Boost Converter (DFR0569) | ~$3.12 | 1 | ~$3.12 | [DigiKey](https://www.digikey.com/en/products/detail/dfrobot/DFR0569/9559259) |
 | 5 | AA Battery Holder | $1.80 | 1 | $1.80 | [DigiKey](https://www.digikey.com/en/products/detail/mpd-memory-protection-devices/BC2AAW/2190080) |
 | 6 | SPI Display Module (Hosyond) | ~$12.99 | 1 | ~$12.99 | [Amazon](https://www.amazon.com/Hosyond-Display-Module-Arduino-Raspberry/dp/B0BWTFN9WF) |
-| 7 | ESP32-C5-DevKitC-1-N8R8 Dev Board | ~$16.00 | 1 | ~$16.00 | [DigiKey](https://www.digikey.com/en/products/detail/espressif-systems/ESP32-C5-DEVKITC-1-N8R8/28718162) |
-| 8 | Piezo Buzzer (Same Sky CPT-1207-3TH) | ~$0.61 | 1 | ~$0.61 | [DigiKey](https://www.digikey.com/en/products/detail/same-sky-formerly-cui-devices/CPT-1207-3TH/27500835) |
+| 7 | Piezo Buzzer (Same Sky CPT-1207-3TH) | ~$0.61 | 1 | ~$0.61 | [DigiKey](https://www.digikey.com/en/products/detail/same-sky-formerly-cui-devices/CPT-1207-3TH/27500835) |
 
-**Subtotal: ~$34.91** (excludes TBD items)
-
+**Subtotal: ~$43.52**
 ---
 
 ## RF Module
@@ -65,14 +63,11 @@ Prices marked with `~` are estimates and should be verified at checkout.
 
 | Category | Cost |
 | -------- | ---- |
-| Main Board | ~$34.91 |
+| Main Board | ~$43.52 |
 | RF Module | ~$10.79 |
 | IR Module | ~$7.18 |
 
-### **Estimated Total Cost: ~$52.88**
-
-*Excludes the buzzer and the additional Amazon part (pricing TBD).*
-
+### **Estimated Total Cost: ~$61.49**
 ---
 
 ## Notes
