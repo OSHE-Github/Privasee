@@ -117,8 +117,8 @@ This design allows the system to reliably detect IR pulses and convert them into
 
 # Assembly Instructions
   Kicad project file under the PCB folder includes schematic and PCB. Besides the RF portion of the board, most components featured on the board can be soldered with an iron. Particularly for
-  the ESP32, pin headers are recommended. Power switch of the board require a wire from the pads the legs of the powerswitch. Wires are also used to connect the LCD to its corresponding pins
-  on the 12 pin connector.
+  the ESP32, pin headers are recommended. Power switch of the board require two wires from the pads to the legs of the powerswitch. Wires are also used to connect the LCD to its corresponding
+  pins on the 12 pin connector.
 
 ### RF Specific
 -Recommended to solder SMD 402 components first before the mount to give ample space
